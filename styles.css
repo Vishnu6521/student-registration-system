@@ -1,0 +1,440 @@
+/* Student Registration System — basic layout and colours */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --text: #1a1a1a;
+  --muted: #555;
+  --border: #ddd;
+  --bg: #f0f2f5;
+  --card: #fff;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --nav-offset: 3.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#register,
+#records {
+  scroll-margin-top: var(--nav-offset);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+header {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 0.75rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  font-weight: 700;
+  color: #111;
+}
+
+header p {
+  margin: 0 auto;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav a {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  width: 100%;
+  max-width: min(50rem, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 1rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.register-panel {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.records-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-panel {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1.25rem 1rem 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.form-field {
+  margin-bottom: 0.9rem;
+}
+
+.form-field:last-of-type {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input:hover {
+  border-color: #bbb;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--card);
+}
+
+input::placeholder {
+  color: #999;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--blue);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background: var(--blue-dark);
+}
+
+.form-feedback {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+.form-feedback[hidden] {
+  display: none;
+}
+
+.form-feedback ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text);
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+.col-actions {
+  vertical-align: middle;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.btn-table {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: #f9fafb;
+}
+
+.btn-edit {
+  color: var(--blue);
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.btn-delete {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.records-intro {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.records-empty {
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+}
+
+.records-empty[hidden] {
+  display: none;
+}
+
+.table-wrapper[hidden] {
+  display: none;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+/* script.js adds this class when the table is tall enough to scroll inside */
+.table-wrapper.records-scroll-active {
+  overflow-y: auto;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.records-table thead th {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: #f3f4f6;
+  border-bottom: 1px solid var(--border);
+}
+
+.records-table tbody td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #eee;
+  word-break: break-word;
+}
+
+.records-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  :root {
+    --nav-offset: 3.75rem;
+  }
+
+  header {
+    padding: 1.5rem 1.25rem 1rem;
+  }
+
+  main {
+    max-width: min(44rem, calc(100% - 2rem));
+    padding: 1.25rem 0 3rem;
+    gap: 1.5rem;
+  }
+
+  .register-panel {
+    max-width: 32rem;
+  }
+
+  .form-panel {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+}
+
+/* Desktop: form on the left, list on the right */
+@media (min-width: 1025px) {
+  :root {
+    --nav-offset: 4rem;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 20rem 1fr;
+    gap: 1.5rem 2rem;
+    align-items: start;
+    max-width: min(72rem, calc(100% - 2rem));
+    padding: 1.5rem 0 3rem;
+  }
+
+  .register-panel {
+    margin: 0;
+    max-width: none;
+    position: sticky;
+    top: calc(var(--nav-offset) + 0.5rem);
+  }
+
+  .records-panel {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 641px) {
+  .records-table tbody tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  .records-table tbody tr:hover {
+    background: #f3f4f6;
+  }
+}
+
+/* Small screens: stack each row as a simple card (uses data-label on cells) */
+@media (max-width: 640px) {
+  :root {
+    --nav-offset: 3.25rem;
+  }
+
+  .records-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .records-table tbody td {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .records-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .records-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .records-table tbody tr {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.65rem;
+    overflow: hidden;
+  }
+
+  .table-wrapper {
+    overflow: visible;
+    border: none;
+    background: transparent;
+  }
+
+  .records-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .records-table tbody tr:nth-child(even),
+  .records-table tbody tr:hover {
+    background: var(--card);
+  }
+}

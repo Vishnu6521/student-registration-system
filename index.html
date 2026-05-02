@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Registration System — register and manage student enrollment information.">
+  <meta name="keywords" content="student registration, enrollment, education">
+  <meta name="author" content="Student Registration System">
+  <meta name="robots" content="index, follow">
+  <title>Student Registration System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="#register">Register student</a>
+    <a href="#records">Registered students</a>
+  </nav>
+
+  <header>
+    <h1>Student Registration System</h1>
+    <p>
+      Add student details below and view them in the table. Data is stored in your browser so it stays after you refresh the page.
+    </p>
+  </header>
+
+  <main>
+    <section id="register" class="form-panel register-panel" aria-labelledby="form-title">
+      <h2 id="form-title">Register a student</h2>
+      <form id="student-form" action="#" method="post" novalidate>
+        <div id="form-feedback" class="form-feedback" role="alert" aria-live="polite" hidden></div>
+        <div class="form-field">
+          <label for="student-name">Student name</label>
+          <input
+            type="text"
+            id="student-name"
+            name="studentName"
+            autocomplete="name"
+            placeholder="e.g. Jordan Lee"
+            maxlength="120"
+          >
+        </div>
+        <div class="form-field">
+          <label for="student-id">Student ID</label>
+          <input
+            type="text"
+            id="student-id"
+            name="studentId"
+            autocomplete="off"
+            inputmode="numeric"
+            placeholder="Numbers only"
+            maxlength="20"
+          >
+        </div>
+        <div class="form-field">
+          <label for="email">Email ID</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="name@school.edu"
+            maxlength="254"
+          >
+        </div>
+        <div class="form-field">
+          <label for="contact">Contact number</label>
+          <input
+            type="text"
+            id="contact"
+            name="contactNumber"
+            autocomplete="tel"
+            inputmode="numeric"
+            placeholder="At least 10 digits"
+            maxlength="20"
+          >
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Submit registration</button>
+          <button type="button" id="cancel-edit-btn" class="btn-secondary" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="records" class="form-panel records-panel" aria-labelledby="records-heading">
+      <h2 id="records-heading">Registered students</h2>
+      <p class="records-intro">
+        Your saved students appear here. On a phone each row shows as a small card.
+      </p>
+      <p id="records-empty" class="records-empty">
+        No students yet. Fill the form and click Submit registration.
+      </p>
+      <div id="records-table-wrapper" class="table-wrapper" hidden>
+        <table class="records-table" aria-labelledby="records-heading" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Student name</th>
+              <th scope="col">Student ID</th>
+              <th scope="col">Email ID</th>
+              <th scope="col">Contact No.</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
